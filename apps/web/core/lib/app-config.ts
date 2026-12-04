@@ -1,46 +1,32 @@
 /**
- * Single source of truth for app identity values.
- *
- * Consumed by the web manifest (`app/manifest.ts`), the root layout
- * metadata/viewport (`app/layout.tsx`), and — indirectly via text extraction —
- * the Node ESM PWA icon generator (`scripts/generate-pwa-icons.mjs`), which
- * cannot import TypeScript directly without a build step.
+ * Single source of truth for Aurevia National High School identity values.
  */
 
-/**
- * Full application name shown in the manifest and install prompts.
- */
-// TODO: Replace with your app name before shipping
-export const APP_NAME = "Turbo Template"
+export const APP_NAME = "Aurevia National High School"
 
-/**
- * Short application name used where space is constrained (home screen label).
- */
-// TODO: Replace with your app short name before shipping
-export const APP_SHORT_NAME = "Turbo"
+export const APP_SHORT_NAME = "Aurevia NHS"
 
-/**
- * Human-readable description of the app for the manifest and metadata.
- */
-// TODO: Replace with your app description before shipping
-export const APP_DESCRIPTION = "Turborepo monorepo template with Next.js, NestJS, and Flutter"
+export const APP_DESCRIPTION =
+	"Excellence in Learning, Excellence in Life — official website of Aurevia National High School for School Year 2026–2027."
 
-/**
- * Fixed brand theme color for the manifest and generated icon backgrounds (indigo).
- */
-export const APP_THEME_COLOR = "#4f46e5"
+export const APP_THEME_COLOR = "#0B2A6F"
 
-/**
- * Manifest background color shown behind the splash screen.
- */
 export const APP_BACKGROUND_COLOR = "#ffffff"
 
-/**
- * `<meta name="theme-color">` value for light color scheme.
- */
-export const VIEWPORT_THEME_COLOR_LIGHT = "#ffffff"
+export const VIEWPORT_THEME_COLOR_LIGHT = "#0B2A6F"
 
-/**
- * `<meta name="theme-color">` value for dark color scheme.
- */
-export const VIEWPORT_THEME_COLOR_DARK = "#0a0a0a"
+export const VIEWPORT_THEME_COLOR_DARK = "#071B4A"
+
+export const SCHOOL_TAGLINE = "Excellence in Learning, Excellence in Life"
+
+export const SCHOOL_SLOGAN = "Together, we learn. Together, we grow."
+
+export const SCHOOL_YEAR = "SY 2026–2027"
+
+export const SCHOOL_ADDRESS = "Aurevia Avenue, Barangay Mabuhay, Aurevia City, Philippines"
+
+export const SCHOOL_PHONE = "(02) 8123-4567"
+
+export const SCHOOL_EMAIL = "info@aurevianhs.edu.ph"
+
+export const SCHOOL_OFFICE_HOURS = "Monday–Friday, 8:00 AM – 5:00 PM"

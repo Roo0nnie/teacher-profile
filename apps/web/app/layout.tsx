@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Figtree, Geist, Geist_Mono } from "next/font/google"
+import { Geist_Mono, Great_Vibes, Playfair_Display, Poppins } from "next/font/google"
 
 import { BreakpointIndicator } from "@/core/components/breakpoint-indicator"
 import { Toaster } from "@/core/components/ui/sonner"
@@ -18,11 +18,22 @@ import { SerwistRegistrationProvider } from "@/features/pwa/components/serwist-p
 import "@/core/styles/globals.css"
 import "@/services/orpc/orpc-server"
 
-const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" })
-
-const geistSans = Geist({
-	variable: "--font-geist-sans",
+const poppins = Poppins({
 	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	variable: "--font-poppins",
+})
+
+const playfair = Playfair_Display({
+	subsets: ["latin"],
+	weight: ["500", "600", "700", "800"],
+	variable: "--font-playfair",
+})
+
+const greatVibes = Great_Vibes({
+	subsets: ["latin"],
+	weight: ["400"],
+	variable: "--font-great-vibes",
 })
 
 const geistMono = Geist_Mono({
@@ -31,7 +42,10 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-	title: APP_NAME,
+	title: {
+		default: APP_NAME,
+		template: `%s | ${APP_NAME}`,
+	},
 	description: APP_DESCRIPTION,
 	applicationName: APP_NAME,
 	manifest: "/manifest.webmanifest",
@@ -41,15 +55,20 @@ export const metadata: Metadata = {
 		title: APP_NAME,
 	},
 	icons: {
-		apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+		icon: [{ url: "/images/favicon-32.png", sizes: "32x32", type: "image/png" }],
+		apple: [{ url: "/images/apple-touch.png", sizes: "180x180" }],
 	},
 }
 
 export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
+	viewportFit: "cover",
 	themeColor: [
 		{ media: "(prefers-color-scheme: light)", color: VIEWPORT_THEME_COLOR_LIGHT },
 		{ media: "(prefers-color-scheme: dark)", color: VIEWPORT_THEME_COLOR_DARK },
 	],
+	colorScheme: "light",
 }
 
 export default function RootLayout({
@@ -58,15 +77,20 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<html lang="en" className={figtree.variable} suppressHydrationWarning>
-			<body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+		<html
+			lang="en"
+			className={`${poppins.variable} ${playfair.variable} ${greatVibes.variable}`}
+			suppressHydrationWarning
+		>
+			<body className={`${geistMono.variable} bg-white antialiased`}>
 				<SerwistRegistrationProvider>
 					<AuthProvider>
 						<QueryProvider>
 							<ThemeProvider
 								attribute="class"
-								defaultTheme="system"
-								enableSystem
+								defaultTheme="light"
+								forcedTheme="light"
+								enableSystem={false}
 								disableTransitionOnChange
 							>
 								<BreakpointIndicator />
