@@ -37,6 +37,13 @@ export default function AuthLayout({
 						>
 							Session Debugger
 						</Link>
+						<span aria-hidden="true">•</span>
+						<Link
+							className={cn("text-muted-foreground underline-offset-4 hover:underline")}
+							href="/dashboard"
+						>
+							Dashboard
+						</Link>
 					</div>
 				</header>
 				<main className="flex flex-1 flex-col">{children}</main>

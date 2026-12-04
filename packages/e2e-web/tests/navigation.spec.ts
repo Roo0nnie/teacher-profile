@@ -19,25 +19,28 @@ test.describe("protected route guards", () => {
 		await expect(page.getByTestId("session-unavailable")).toBeVisible()
 	})
 
-	test("redirects /examples/todos to /login when unauthenticated", async ({ page }) => {
+	test("redirects /todos to /login when unauthenticated", async ({ page }) => {
 		test.skip(!sessionService, "Signed-out redirect needs a session service")
-		await page.goto("/examples/todos")
+		await page.goto("/todos")
 		await expect(page).toHaveURL(/\/login/)
 	})
 
-	test("keeps the todos example open when the session read fails", async ({ page }) => {
+	test("shows an error on /todos when the session read fails", async ({ page }) => {
 		test.skip(sessionService, "Requires the session service to be unreachable")
-		await page.goto("/examples/todos")
-		await expect(page).toHaveURL(/\/examples\/todos/)
-		await expect(page.getByText("Todos API Example")).toBeVisible()
+		await page.goto("/todos")
+		await expect(page).toHaveURL(/\/todos/)
+		await expect(page.getByTestId("session-unavailable")).toBeVisible()
 	})
 })
 
-test.describe("auth page cross-links", () => {
-	test("Login CTA on home navigates to /login", async ({ page }) => {
+test.describe("public and auth navigation", () => {
+	test("About Us on the school home navigates to /about", async ({ page }) => {
 		await page.goto("/")
-		await page.getByRole("link", { name: /login/i }).click()
-		await expect(page).toHaveURL(/\/login/)
+		await page
+			.getByRole("navigation", { name: "Primary" })
+			.getByRole("link", { name: "About Us" })
+			.click()
+		await expect(page).toHaveURL(/\/about/)
 	})
 
 	test("login page Sign up link navigates to /register", async ({ page }) => {

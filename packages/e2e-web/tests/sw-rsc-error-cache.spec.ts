@@ -126,7 +126,9 @@ test.describe("page data cache", () => {
 
 		const workerErrors = trackWorkerErrors(page)
 
-		await page.goto("/")
+		// The school home has no protected-route links. Auth chrome does:
+		// a client navigation from /login is what can replay a cached flight.
+		await page.goto("/login")
 		await settleServiceWorker(page)
 		const origin = new URL(page.url()).origin
 		await page
@@ -138,19 +140,19 @@ test.describe("page data cache", () => {
 		// The cache write is scheduled after the response. Wait before leaving
 		// so a stored error row cannot be missed.
 		await page.waitForTimeout(1_500)
-		await page.goto("/")
+		await page.goto("/login")
 		await expect(page.getByRole("link", { name: "Dashboard" })).toBeVisible()
 
 		await page.context().setOffline(true)
 		await page.getByRole("link", { name: "Dashboard" }).click()
 		// A matching cached flight paints the error screen after the click.
-		// Wait for that paint before asserting it did not happen. The home
+		// Wait for that paint before asserting it did not happen. The login
 		// document must still be the one on screen: a failed full navigation
 		// would leave it blank, and that is not this result.
 		await page.waitForTimeout(2_000)
 		await expect(page.getByTestId("session-unavailable")).toHaveCount(0)
-		await expect(page.getByRole("heading", { name: "TURBO TEMPLATE." })).toBeVisible()
-		await expect(page).toHaveURL(/\/$/)
+		await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible()
+		await expect(page).toHaveURL(/\/login$/)
 
 		const stored = await cachedFlights(page, "/dashboard")
 		expect(stored.filter(entry => entry.error)).toEqual([])
@@ -162,9 +164,9 @@ test.describe("page data cache", () => {
 
 		const workerErrors = trackWorkerErrors(page)
 
-		await page.goto("/")
+		await page.goto("/login")
 		await settleServiceWorker(page)
-		await page.getByRole("link", { name: "Session" }).click()
+		await page.getByRole("link", { name: "Session Debugger" }).click()
 		await expect(page.getByText("Server Session")).toBeVisible()
 
 		await expect

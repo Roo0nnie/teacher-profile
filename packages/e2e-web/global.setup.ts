@@ -29,9 +29,6 @@ setup("authenticate", async ({ page }) => {
 	// Navigate so Next.js validates the session server-side — a cookie the
 	// server rejects would otherwise surface as a confusing failure in every
 	// authenticated test rather than here.
-	await page.goto("/")
-	await expect(page.locator("p").filter({ hasText: /^Hello\s/ })).toBeVisible()
-
 	await page.goto("/dashboard")
 	await expect(page).toHaveURL(/\/dashboard/)
 

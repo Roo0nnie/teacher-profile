@@ -445,28 +445,29 @@ export function installSessionReadRecovery(page: Page): void {
 }
 
 /**
- * Click Logout and wait until the signed-out home shows Login.
+ * Open the dashboard account menu and sign out.
  * A 429 on the sign-out request waits for `x-retry-after` and is tried at
  * most twice more, same ceiling as sign-in. The session stays signed in
- * until a request succeeds.
+ * until a request succeeds. Success lands on the public school home.
  */
 export async function signOutToLogin(page: Page): Promise<void> {
 	// Two sign-out 429s can each wait 61s. The test that calls this sets the
 	// same ceiling; this covers a caller that has not.
 	ensureHarnessTimeout(180_000)
-	const logout = page.getByRole("button", { name: /logout/i })
-	if (!(await logout.isVisible())) {
+	const signOut = page.getByRole("menuitem", { name: /sign out/i })
+	if (!(await signOut.isVisible())) {
 		const waitMs = await sessionReadDelayMs(page)
-		if (waitMs != null) {
-			if (waitMs > 0) {
-				pushSessionReadCooldown(waitMs)
-				console.log(`[e2e] get-session 429; waiting ${waitMs}ms before sign-out`)
-				await waitOutSessionReadCooldown()
-			}
+		if (waitMs != null && waitMs > 0) {
+			pushSessionReadCooldown(waitMs)
+			console.log(`[e2e] get-session 429; waiting ${waitMs}ms before sign-out`)
+			await waitOutSessionReadCooldown()
+		}
+		if (!page.url().includes("/dashboard")) {
 			const tagged = page as SessionRecoveryPage
 			tagged.__e2eSkipSessionRecovery = true
-			await page.goto("/")
+			await page.goto("/dashboard")
 		}
+		await page.locator('[data-slot="sidebar-footer"]').getByRole("button").click()
 	}
 
 	await withSignOutTurn(async () => {
@@ -474,7 +475,7 @@ export async function signOutToLogin(page: Page): Promise<void> {
 			const pending = page.waitForResponse(
 				response => response.url().includes("/sign-out") && response.request().method() === "POST"
 			)
-			await page.getByRole("button", { name: /logout/i }).click()
+			await page.getByRole("menuitem", { name: /sign out/i }).click()
 			const response = await pending
 			if (response.ok()) return
 
@@ -485,8 +486,9 @@ export async function signOutToLogin(page: Page): Promise<void> {
 				`[e2e] sign-out 429; waiting ${waitMs}ms (x-retry-after=${retryAfter ?? "absent"}) before retry ${attempt}`
 			)
 			await page.waitForTimeout(waitMs)
+			await page.locator('[data-slot="sidebar-footer"]').getByRole("button").click()
 		}
 	})
 
-	await expect(page.getByRole("link", { name: /^login$/i })).toBeVisible()
+	await expect(page.getByRole("heading", { level: 1, name: "AUREVIA" })).toBeVisible()
 }

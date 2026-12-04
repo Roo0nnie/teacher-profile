@@ -11,18 +11,18 @@ test.beforeEach(async ({ page }) => {
 })
 
 test.describe("authenticated home page", () => {
-	test.beforeEach(async ({ page }) => {
+	test("keeps the public school home free of template auth chrome", async ({ page }) => {
 		await page.goto("/")
+		await expect(page.getByRole("heading", { level: 1, name: "AUREVIA" })).toBeVisible()
+		await expect(page.getByRole("link", { name: /^login$/i })).toHaveCount(0)
+		await expect(page.getByRole("button", { name: /logout/i })).toHaveCount(0)
 	})
 
-	test("shows the logged-in user's name", async ({ page }) => {
-		// Authenticated home page greets with "Hello [name]" instead of "Welcome Everyone!"
-		await expect(page.locator("p").filter({ hasText: /^Hello\s/ })).toBeVisible()
-	})
-
-	test("shows a Logout button instead of a Login link", async ({ page }) => {
-		await expect(page.getByRole("button", { name: /logout/i })).toBeVisible()
-		await expect(page.getByRole("link", { name: /^login$/i })).not.toBeVisible()
+	test("shows sign out in the dashboard account menu", async ({ page }) => {
+		await page.goto("/dashboard")
+		await page.locator('[data-slot="sidebar-footer"]').getByRole("button").click()
+		await expect(page.getByRole("menuitem", { name: /sign out/i })).toBeVisible()
+		await expect(page.getByRole("link", { name: /^login$/i })).toHaveCount(0)
 	})
 
 	test("an authenticated visitor can still open the login page", async ({ page }) => {
@@ -264,7 +264,7 @@ test.describe("sign-out", () => {
 
 		// Settle before the click. A click that lands before hydration leaves this
 		// button on screen and the session intact. The first claim does not reload.
-		await gotoAndSettle(page, "/")
+		await gotoAndSettle(page, "/dashboard")
 		await signOutToLogin(page)
 
 		// A protected route must send the now-signed-out visitor to login.

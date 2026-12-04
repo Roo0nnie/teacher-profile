@@ -194,7 +194,7 @@ test.describe("persisted cache isolation", () => {
 
 		// Sign out so the first user's bucket is purged, then hand the browser to
 		// the next person — the scenario the audit describes.
-		await gotoAndSettle(page, "/")
+		await gotoAndSettle(page, "/dashboard")
 		await signOutToLogin(page)
 
 		const isAdmin = hasSessionCookie(ADMIN_AUTH_FILE)
@@ -258,7 +258,7 @@ test.describe("persisted cache isolation", () => {
 		await visitCachePopulatingPages(page, false)
 		const signedInKeys = await waitForPersistedSnapshot(page)
 
-		await gotoAndSettle(page, "/")
+		await gotoAndSettle(page, "/dashboard")
 		await signOutToLogin(page)
 
 		// The signed-in user's bucket must be gone. Browsing on as an anonymous

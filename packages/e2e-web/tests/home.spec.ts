@@ -5,22 +5,25 @@ test.describe("home page", () => {
 		await page.goto("/")
 	})
 
-	test("displays the main heading", async ({ page }) => {
-		await expect(page.getByRole("heading", { level: 1 })).toContainText(/turbo template/i)
+	test("displays the school name", async ({ page }) => {
+		await expect(page.getByRole("heading", { level: 1, name: "AUREVIA" })).toBeVisible()
 	})
 
-	test("shows welcome message for unauthenticated users", async ({ page }) => {
-		await expect(page.getByText(/welcome/i)).toBeVisible()
-		await expect(page.getByText(/everyone/i)).toBeVisible()
+	test("shows the welcome message", async ({ page }) => {
+		await expect(
+			page.getByRole("heading", { name: "A Warm Welcome to Our School Community" })
+		).toBeVisible()
 	})
 
-	test("shows the product description", async ({ page }) => {
-		await expect(page.getByText(/full-stack monorepo template/i)).toBeVisible()
+	test("shows the school description", async ({ page }) => {
+		await expect(page.getByText(/quality basic education/i)).toBeVisible()
 	})
 
-	test("shows a Login CTA button linking to /login when logged out", async ({ page }) => {
-		const cta = page.getByRole("link", { name: /login/i })
-		await expect(cta).toBeVisible()
-		await expect(cta).toHaveAttribute("href", "/login")
+	test("links About Us to /about", async ({ page }) => {
+		const about = page
+			.getByRole("navigation", { name: "Primary" })
+			.getByRole("link", { name: "About Us" })
+		await expect(about).toBeVisible()
+		await expect(about).toHaveAttribute("href", "/about")
 	})
 })
